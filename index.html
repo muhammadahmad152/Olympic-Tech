@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Urban Mobility & AI Transport Optimization</title>
+  <meta name="description" content="AI-powered smart city transport optimization — find the best routes across bus, auto, ride, and walking modes instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════ NAV ═══════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="#fff"/><path d="M2 17l10 5 10-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M2 12l10 5 10-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span class="logo-text">SUM<span class="logo-accent">AI</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="nav-link active">Home</a></li>
+        <li><a href="#routes" class="nav-link">Routes</a></li>
+        <li><a href="#complaints" class="nav-link">Complaints</a></li>
+        <li><a href="#features" class="nav-link">Admin</a></li>
+        <li><a href="#" class="btn-nav-login">Registration</a></li>
+        <li><a href="#" class="btn-nav-login">Login</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero-bg-orbs">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="hero-grid-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered Smart City Platform
+      </div>
+      <h1 class="hero-title">
+        Find the Best Route<br />
+        <span class="title-gradient">Across Multiple</span><br />
+        Transport Modes
+      </h1>
+      <p class="hero-subtitle">
+        Our intelligent AI engine analyzes real-time traffic, fares, and transit data across Bus, Auto, Ride &amp; Walking — delivering your optimal journey in seconds.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">2.4M+</span><span class="stat-label">Routes Optimized</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">98.7%</span><span class="stat-label">Accuracy Rate</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">150+</span><span class="stat-label">Cities Covered</span></div>
+      </div>
+    </div>
+
+    <!-- SEARCH BOX -->
+    <div class="search-glass" id="search">
+      <div class="search-header">
+        <span class="search-title">Plan Your Journey</span>
+        <span class="search-live"><span class="live-dot"></span>Live Data</span>
+      </div>
+      <div class="search-fields">
+        <div class="field-group">
+          <label class="field-label">From</label>
+          <div class="field-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" fill="#6c63ff"/><circle cx="12" cy="12" r="8" stroke="#6c63ff" stroke-width="2" opacity=".3"/></svg>
+            <input type="text" class="field-input" id="fromInput" placeholder="Enter starting location…" />
+          </div>
+        </div>
+        <div class="swap-btn" id="swapBtn" title="Swap locations">
+          <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="field-group">
+          <label class="field-label">To</label>
+          <div class="field-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#22d3ee" opacity=".8"/></svg>
+            <input type="text" class="field-input" id="toInput" placeholder="Enter destination…" />
+          </div>
+        </div>
+      </div>
+      <div class="transport-selector">
+        <span class="ts-label">Transport Mode</span>
+        <div class="transport-pills">
+          <button class="pill active" data-mode="bus" id="pill-bus">🚌 Bus</button>
+          <button class="pill" data-mode="auto" id="pill-auto">🛺 Auto</button>
+          <button class="pill" data-mode="ride" id="pill-ride">🚗 Ride</button>
+          <button class="pill" data-mode="walk" id="pill-walk">🚶 Walking</button>
+        </div>
+      </div>
+      <button class="search-btn" id="searchBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        Find Optimal Routes
+      </button>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ ROUTE RESULTS ═══════════════════════════════════ -->
+  <section class="results-section" id="routes">
+    <div class="section-header">
+      <span class="section-tag">AI Recommendations</span>
+      <h2 class="section-title">Smart Route Options</h2>
+      <p class="section-sub">Our AI analyzes 1,000+ route combinations to surface your best options</p>
+    </div>
+
+    <div class="route-cards-grid">
+      <!-- Cheapest -->
+      <div class="route-card card-green" id="card-cheapest">
+        <div class="card-badge">💰 Cheapest Route</div>
+        <div class="card-savings">Save 45rs vs avg</div>
+        <div class="transport-chain">
+          <span class="transport-chip chip-bus">🚌 Bus</span>
+          <span class="chain-arrow">→</span>
+          <span class="transport-chip chip-walk">🚶 Walk</span>
+          <span class="chain-arrow">→</span>
+          <span class="transport-chip chip-bus">🚌 Bus</span>
+        </div>
+        <div class="card-metrics">
+          <div class="metric">
+            <div class="metric-icon">Rs</div>
+            <div class="metric-val">Rs38</div>
+            <div class="metric-key">Est. Fare</div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">⏱</div>
+            <div class="metric-val">52 min</div>
+            <div class="metric-key">Travel Time</div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">📍</div>
+            <div class="metric-val">14.2 km</div>
+            <div class="metric-key">Distance</div>
+          </div>
+        </div>
+        <div class="card-ai-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 14v-4m0-4h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Best choice during off-peak hours
+        </div>
+        <button class="card-btn btn-green">View Details →</button>
+      </div>
+
+      <!-- Fastest -->
+      <div class="route-card card-blue featured-card" id="card-fastest">
+        <div class="featured-crown">⭐ Recommended</div>
+        <div class="card-badge">⚡ Fastest Route</div>
+        <div class="card-savings">20 min faster</div>
+        <div class="transport-chain">
+          <span class="transport-chip chip-ride">🚗 Ride</span>
+          <span class="chain-arrow">→</span>
+          <span class="transport-chip chip-auto">🛺 Auto</span>
+        </div>
+        <div class="card-metrics">
+          <div class="metric">
+            <div class="metric-icon">Rs</div>
+            <div class="metric-val">Rs180</div>
+            <div class="metric-key">Est. Fare</div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">⏱</div>
+            <div class="metric-val">28 min</div>
+            <div class="metric-key">Travel Time</div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">📍</div>
+            <div class="metric-val">13.8 km</div>
+            <div class="metric-key">Distance</div>
+          </div>
+        </div>
+        <div class="card-ai-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 14v-4m0-4h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Optimal for peak hour travel
+        </div>
+        <button class="card-btn btn-blue">View Details →</button>
+      </div>
+
+      <!-- Balanced -->
+      <div class="route-card card-orange" id="card-balanced">
+        <div class="card-badge">⚖️ Best Balanced</div>
+        <div class="card-savings">Best value ratio</div>
+        <div class="transport-chain">
+          <span class="transport-chip chip-bus">🚌 Bus</span>
+          <span class="chain-arrow">→</span>
+          <span class="transport-chip chip-auto">🛺 Auto</span>
+        </div>
+        <div class="card-metrics">
+          <div class="metric">
+            <div class="metric-icon">Rs</div>
+            <div class="metric-val">Rs95</div>
+            <div class="metric-key">Est. Fare</div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">⏱</div>
+            <div class="metric-val">38 min</div>
+            <div class="metric-key">Travel Time</div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">📍</div>
+            <div class="metric-val">13.5 km</div>
+            <div class="metric-key">Distance</div>
+          </div>
+        </div>
+        <div class="card-ai-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 14v-4m0-4h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          AI-optimized cost-time balance
+        </div>
+        <button class="card-btn btn-orange">View Details →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ AI ADVISOR ═══════════════════════════════════ -->
+  <section class="advisor-section" id="advisor">
+    <div class="advisor-inner">
+      <div class="advisor-left">
+        <span class="section-tag">Powered by AI</span>
+        <h2 class="section-title">Your Smart Travel<br/>Advisor</h2>
+        <p class="advisor-desc">
+          Get real-time intelligent suggestions based on live traffic, weather, transit schedules, and historical patterns — all in a conversational interface.
+        </p>
+        <div class="advisor-features">
+          <div class="af-item"><span class="af-dot dot-green"></span>Real-time traffic analysis</div>
+          <div class="af-item"><span class="af-dot dot-blue"></span>Peak hour detection</div>
+          <div class="af-item"><span class="af-dot dot-purple"></span>Fare prediction engine</div>
+          <div class="af-item"><span class="af-dot dot-orange"></span>Multi-modal optimization</div>
+        </div>
+      </div>
+      <div class="advisor-right">
+        <div class="chatbot-window" id="chatWindow">
+          <div class="chat-header">
+            <div class="chat-avatar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z" fill="#6c63ff" opacity=".2"/><path d="M9 12h6M9 9h6M9 15h4" stroke="#6c63ff" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="chat-info"><div class="chat-name">SUMAI Assistant</div><div class="chat-status"><span class="status-dot"></span>Online · Analyzing live data</div></div>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg msg-bot">
+              <div class="msg-bubble">👋 Hello! I'm your AI travel advisor. Share your journey details and I'll optimize your route.</div>
+              <div class="msg-time">Just now</div>
+            </div>
+            <div class="msg msg-user">
+              <div class="msg-bubble">I need to go from Station Road to Tech Park by 9 AM</div>
+              <div class="msg-time">12:34 PM</div>
+            </div>
+            <div class="msg msg-bot">
+              <div class="msg-bubble">
+                🚦 <strong>Peak hour detected (8–10 AM)</strong><br/><br/>
+                📊 My analysis:<br/>
+                • ⚡ <strong>Fastest:</strong> Ride (OLA/Uber) — 28 min, ₹180<br/>
+                • 💰 <strong>Cheapest:</strong> Bus Route 42C — 52 min, ₹38<br/>
+                • ⚖️ <strong>Balanced:</strong> Bus + Auto — 38 min, ₹95<br/><br/>
+                ⚠️ Avoid NH-4 bypass — heavy congestion reported!
+              </div>
+              <div class="msg-time">12:34 PM</div>
+            </div>
+            <div class="msg msg-bot">
+              <div class="msg-bubble typing-indicator" id="typingIndicator">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-bar">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Ask anything about your route…" />
+            <button class="chat-send" id="chatSend">
+              <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FEATURES ═══════════════════════════════════ -->
+  <section class="features-section" id="features">
+    <div class="section-header">
+      <span class="section-tag">Platform Capabilities</span>
+      <h2 class="section-title">Everything You Need</h2>
+      <p class="section-sub">A complete smart mobility ecosystem built for modern cities</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" id="feat-route">
+        <div class="feat-icon-wrap icon-purple">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="feat-title">Route Finder</h3>
+        <p class="feat-desc">AI-optimized multi-modal route planning across all transport types with real-time updates.</p>
+        <a href="#" class="feat-link">Explore →</a>
+      </div>
+      <div class="feature-card" id="feat-fare">
+        <div class="feat-icon-wrap icon-green">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="feat-title">Fare Calculator</h3>
+        <p class="feat-desc">Accurate fare estimates for every transport mode with dynamic pricing awareness.</p>
+        <a href="#" class="feat-link">Explore →</a>
+      </div>
+      <div class="feature-card" id="feat-track">
+        <div class="feat-icon-wrap icon-blue">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M5.64 5.64l2.12 2.12M16.24 16.24l2.12 2.12M5.64 18.36l2.12-2.12M16.24 7.76l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="feat-title">Live Tracking</h3>
+        <p class="feat-desc">Real-time GPS tracking of buses, autos, and shared rides with ETA predictions.</p>
+        <a href="#" class="feat-link">Explore →</a>
+      </div>
+      <div class="feature-card" id="feat-complaint" id="complaints">
+        <div class="feat-icon-wrap icon-orange">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="feat-title">Complaint System</h3>
+        <p class="feat-desc">Submit, track, and resolve transport-related complaints with automated escalation.</p>
+        <a href="#" class="feat-link">Explore →</a>
+      </div>
+      <div class="feature-card" id="feat-ai">
+        <div class="feat-icon-wrap icon-pink">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="feat-title">AI Predictions</h3>
+        <p class="feat-desc">Machine learning models predict travel time, delays, and optimal departure windows.</p>
+        <a href="#" class="feat-link">Explore →</a>
+      </div>
+      <div class="feature-card" id="feat-city">
+        <div class="feat-icon-wrap icon-teal">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M9 21V7l6-4v18M9 7H3v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="feat-title">City Dashboard</h3>
+        <p class="feat-desc">Admin-level analytics dashboard with heatmaps, congestion zones, and KPIs.</p>
+        <a href="#" class="feat-link">Explore →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ CITY ILLUSTRATION BANNER ═══════════════════════════════════ -->
+  <section class="city-banner">
+    <div class="city-banner-inner">
+      <div class="city-text">
+        <h2>Powering the Future of<br/><span class="gradient-text">Urban Mobility</span></h2>
+        <p>Join 2.4 million commuters already using SUMAI to navigate their city smarter, faster, and cheaper.</p>
+        <div class="city-btns">
+          <button class="btn-primary-lg">Get Started Free</button>
+          <button class="btn-ghost-lg">Watch Demo</button>
+        </div>
+      </div>
+      <div class="city-visual">
+        <div class="city-scene">
+          <div class="building b1"></div>
+          <div class="building b2"></div>
+          <div class="building b3"></div>
+          <div class="building b4"></div>
+          <div class="building b5"></div>
+          <div class="road-h"></div>
+          <div class="bus-anim">🚌</div>
+          <div class="car-anim">🚗</div>
+          <div class="route-line rl1"></div>
+          <div class="route-line rl2"></div>
+          <div class="pin-anim">📍</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <div class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="#fff"/><path d="M2 17l10 5 10-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M2 12l10 5 10-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="logo-text" style="font-size:1.1rem;">SUM<span class="logo-accent">AI</span></span>
+        </a>
+        <p class="footer-tagline">Smart Urban Mobility &amp; AI Transport Optimization System — built for the cities of tomorrow.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-btn" aria-label="GitHub">⌥</a>
+        </div>
+      </div>
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul><li><a href="#">Route Finder</a></li><li><a href="#">Fare Calculator</a></li><li><a href="#">Live Tracking</a></li><li><a href="#">AI Advisor</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>City Services</h4>
+          <ul><li><a href="#">Bus Network</a></li><li><a href="#">Auto Booking</a></li><li><a href="#">Ride Share</a></li><li><a href="#">Walking Maps</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul><li><a href="#" id="complaints">Submit Complaint</a></li><li><a href="#">Help Center</a></li><li><a href="#">API Docs</a></li><li><a href="#">Contact Us</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Smart Urban Mobility AI. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
